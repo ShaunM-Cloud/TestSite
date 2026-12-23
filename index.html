@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaun Majithia — Head of Cloud &amp; Cloud Architect</title>
+<meta name="description" content="Shaun Majithia — Head of Cloud, Principal Cloud Engineer and Cloud Architect specialising in Azure, AWS, Microsoft 365, Cloud Security, Identity &amp; Access Management, Infrastructure as Code and Automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ============================================================
+       COLOUR PALETTE — change values here to update colours
+       site-wide. Every element below references one of these
+       variables, so editing a value here updates every use of it.
+       ============================================================ */
+    --bg: #0A0E14;
+    --surface: #10161F;
+    --surface-raised: #151C27;
+    --line: #232B36;
+    --line-soft: #1A212B;
+    --text: #E8EAED;
+    --text-dim: #A8B2BF;
+    --text-faint: #8490A0;
+    --gold: #C9A24B;
+    --gold-dim: #8A7440;
+    --studying: #6FA089;
+
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* faint blueprint grid backdrop */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  a { color: inherit; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index: 10;
+    background: rgba(10,14,20,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
+  .brand{ font-family: var(--mono); font-size: 14px; letter-spacing: 0.06em; color: var(--text); text-decoration:none; }
+  .brand span{ color: var(--gold); }
+  .navlinks{ display:flex; gap: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .navlinks a{ text-decoration:none; color: var(--text-dim); transition: color .2s ease; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color: var(--gold); }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding: 88px 0 40px; }
+  .eyebrow{
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); display:flex; align-items:center; gap:10px; margin-bottom: 22px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--gold-dim); display:inline-block; }
+
+  h1.name{
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.02; margin: 0 0 18px; letter-spacing: -0.01em;
+  }
+  /* ---------- PROFESSIONAL ROLES ---------- */
+  .professional-roles {
+    margin: 24px 0 20px;
+  }
+  .roles-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .roles-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .roles-list span { white-space: nowrap; }
+  .roles-list .primary-role { color: var(--gold); }
+  .roles-list span:not(:last-child)::after {
+    content: "·";
+    margin-left: 16px;
+    color: var(--text-faint);
+  }
+  @media (max-width: 600px) {
+    .roles-list { font-size: 13px; gap: 6px 10px; }
+    .roles-list span:not(:last-child)::after { margin-left: 10px; }
+  }
+
+  .tag-row{ display:flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; max-width: 680px; }
+  .tag{
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.02em;
+    color: var(--text-dim); border: 1px solid var(--line);
+    border-radius: 20px; padding: 5.5px 13px;
+    background: var(--surface);
+  }
+
+  .lede{ color: var(--text-dim); font-size: 1rem; max-width: 52ch; margin: 18px 0 0; }
+
+  .hero-grid{ display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items:start; }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- STAT PANEL (right side of hero) ---------- */
+  .stat-panel{
+    display:flex; flex-direction: column; gap: 10px;
+    margin-top: 44px;
+  }
+  .stat-block{
+    padding: 13px 18px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .stat-block:hover{ border-color: var(--gold-dim); transform: translateY(-2px); }
+  .stat-block b{
+    display:block; font-family: var(--display); font-weight: 700;
+    font-size: 1.5rem; color: var(--gold); line-height: 1.1;
+  }
+  .stat-block span{
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-faint);
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 84px 0; border-top: 1px solid var(--line); }
+  .section-head{ margin-bottom: 44px; }
+  .section-head .eyebrow{ margin-bottom: 14px; }
+  h2{
+    font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin: 0; font-weight: 600; letter-spacing: -0.005em;
+  }
+  .section-sub{ color: var(--text-dim); max-width: 60ch; margin-top: 10px; font-size: 0.98rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
+  @media (max-width: 860px){ .about-grid{ grid-template-columns: 1fr; gap: 36px; } }
+  .about-grid p{ color: var(--text-dim); font-size: 1.02rem; max-width: 56ch; }
+  .about-grid .section-head{ margin-bottom: 14px; }
+  .about-grid .section-head + p{ margin-top: 0; }
+  .about-grid p + p{ margin-top: 16px; }
+
+  .focus-list{ display:flex; flex-direction: column; gap: 0; margin-top: 44px; }
+  .focus-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .focus-item:first-child{ border-top: 1px solid var(--line); }
+  .focus-item .fname{ font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+  .focus-item .fmeta{ font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ---------- CERT GRID ---------- */
+  .cert-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+  .cert-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px 20px;
+    position: relative;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .cert-card:hover{ border-color: var(--gold-dim); transform: translateY(-2px); }
+
+  .cert-card .code{
+    font-family: var(--mono); font-size: 13px; color: var(--gold);
+    letter-spacing: 0.04em; display:block; margin-bottom: 10px;
+  }
+  .cert-card .cname{ font-family: var(--display); font-weight: 600; font-size: 1.02rem; margin: 0 0 6px; }
+  .cert-card .issuer{ font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Badge image + code sit side by side above the cert name.
+     Point each <img class="badge-img"> at your real PNG badge file
+     (see the /badges/ folder and README for instructions). */
+  .cert-head{ display:flex; align-items:center; gap: 12px; margin-bottom: 12px; }
+  .cert-head .code{ margin-bottom: 0; }
+  .badge-img{
+    flex-shrink: 0; width: 68px; height: 68px;
+    object-fit: contain;
+  }
+
+  .cert-card.certified{ border-left: 2px solid var(--gold); }
+  .badge{
+    position: absolute; top: 20px; right: 18px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .cert-card.studying{ border-left: 2px dashed var(--studying); }
+  .cert-card.studying .code{ color: var(--studying); }
+  .cert-card.studying .badge{ background: transparent; border: 1.5px dashed var(--studying); }
+  .cert-card.studying .badge-img{ opacity: 0.55; filter: grayscale(40%); }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{ border-top: 1px solid var(--line); padding: 64px 0 40px; }
+  .contact-row{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap: wrap; gap: 24px; }
+  .contact-links{ display:flex; gap: 22px; flex-wrap: wrap; }
+  .contact-links a{
+    font-family: var(--mono); font-size: 13px; text-decoration:none;
+    color: var(--text-dim); border-bottom: 1px solid var(--line);
+    padding-bottom: 3px; transition: color .2s ease, border-color .2s ease;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{ color: var(--gold); border-color: var(--gold-dim); }
+  .fine{ font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-top: 40px; letter-spacing: 0.03em; }
+
+  ::selection{ background: var(--gold-dim); color: var(--bg); }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--gold); outline-offset: 3px;
+  }
+
+  /* ---------- RESPONSIVE LAYOUT ---------- */
+  .hero-grid > *, .about-grid > * { min-width: 0; }
+  .eyebrow::before { flex-shrink: 0; }
+  @media (max-width: 860px) {
+    nav .wrap { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+    .navlinks { width: 100%; flex-wrap: wrap; gap: 8px 20px; }
+    .navlinks a { white-space: nowrap; }
+    .hero-grid { gap: 24px; }
+    .stat-panel, .focus-list { margin-top: 0; }
+    html { scroll-padding-top: 130px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding-left: 22px; padding-right: 22px; }
+    .brand { font-size: 12px; }
+    .navlinks { font-size: 10px; letter-spacing: 0.04em; gap: 8px 14px; }
+    header.hero { padding: 40px 0 32px; }
+    .hero .eyebrow { font-size: 12px; letter-spacing: 0.10em; margin-bottom: 18px; }
+    .professional-roles {
+      margin: 20px 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+    .roles-list { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 15px; }
+    .roles-list span { white-space: normal; }
+    .roles-list span:not(:last-child)::after { content: none; }
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; }
+    .focus-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cert-grid { grid-template-columns: minmax(0, 1fr); }
+    footer { padding: 40px 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">S<span>M</span> / CLOUD PORTFOLIO</a>
+    <div class="navlinks">
+      <a href="#about">Profile</a>
+      <a href="#certified">Certified</a>
+      <a href="#studying">In Progress</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HERO — name, title line, intro paragraph, and the 3 stat boxes
+     (20+ Years / 7 Certifications / 3 Platforms) at the top of the page.
+     ================================================================ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Cloud Engineering · Architecture · Leadership</div>
+        <h1 class="name">Shaun Majithia</h1>
+
+        <div class="professional-roles">
+          <div class="roles-label">Professional Roles</div>
+          <div class="roles-list">
+            <span class="primary-role">Head of Cloud</span>
+            <span>Principal Cloud Engineer</span>
+            <span>Cloud Architect</span>
+          </div>
+        </div>
+        <p class="lede">
+          Cloud Engineer, Technical Architect and technology leader specialising in the design,
+          deployment, operation, security and optimisation of enterprise Azure, AWS and Microsoft
+          365 environments. Strong technical expertise in cloud infrastructure, cloud security,
+          identity and access management (IAM), infrastructure as code (IaC), automation,
+          compliance, governance and cloud strategy.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Azure</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Microsoft 365</span>
+          <span class="tag">Identity &amp; Access Management</span>
+          <span class="tag">Cloud Security</span>
+          <span class="tag">Cloud Governance</span>
+          <span class="tag">IaC</span>
+          <span class="tag">Automation & DevOps</span>         
+        </div>
+      </div>
+
+      <div class="stat-panel">
+        <div class="stat-block">
+          <b>20+</b>
+          <span>Years in Enterprise IT</span>
+        </div>
+        <div class="stat-block">
+          <b>7</b>
+          <span>Active Certifications</span>
+        </div>
+        <div class="stat-block">
+          <b>3</b>
+          <span>Platforms — Azure / AWS / M365</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================
+     ABOUT / PROFILE — the "Enterprise cloud, secured by design"
+     section: the two intro paragraphs on the left, and the
+     Focus Areas list on the right (Cloud Architecture, IAM, etc).
+     ================================================================ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">Profile</div>
+          <h2>Enterprise cloud, secured by design</h2>
+        </div>
+        <p>
+          My experience spans cloud engineering, technical architecture, cybersecurity
+          and enterprise platform design, delivering secure, scalable, resilient and
+          compliant solutions across large-scale enterprise environments.
+        </p>
+        <p>
+          Certified across Microsoft Azure, AWS and Microsoft 365 technologies, I combine
+          hands-on engineering with technical leadership to help organisations modernise,
+          automate, secure and optimise their cloud environments embedding identity,
+          security, governance and compliance into every stage of the cloud lifecycle.
+        </p>
+      </div>
+
+      <div class="focus-list">
+        <div class="focus-item"><span class="fname">Cloud Engineering &amp; Architecture</span><span class="fmeta">Azure / AWS</span></div>
+        <div class="focus-item"><span class="fname">Cloud Operations &amp; Optimisation</span><span class="fmeta">Azure / AWS</span></div>
+        <div class="focus-item"><span class="fname">Infrastructure as Code</span><span class="fmeta">TERRAFORM / BICEP</span></div>
+        <div class="focus-item"><span class="fname">Automation &amp; DevOps</span><span class="fmeta">CI/CD / POWERSHELL</span></div>
+        <div class="focus-item"><span class="fname">Identity &amp; Access Management</span><span class="fmeta">ENTRA ID / SC-300</span></div>
+        <div class="focus-item"><span class="fname">Cloud Security &amp; Cybersecurity</span><span class="fmeta">SC-100</span></div>
+        <div class="focus-item"><span class="fname">Microsoft 365 Platforms</span><span class="fmeta">MS-102 / MS-700</span></div>
+        <div class="focus-item"><span class="fname">Enterprise Governance</span><span class="fmeta">Compliance</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CERTIFICATIONS — the grid of earned certification cards
+     (SAA-C03, SC-100, MS-102, etc). Each card is one <div class="cert-card certified">.
+     ================================================================ -->
+<section id="certified">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Certified</div>
+      <h2>Certifications</h2>
+      <p class="section-sub">Active certifications across Microsoft, Azure and AWS, covering architecture, identity, security and platform administration.</p>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/aws-saa-c03.png" alt="AWS Certified Solutions Architect badge" onerror="this.style.display='none'">
+          <span class="code">SAA-C03</span>
+        </div>
+        <p class="cname">AWS Certified Solutions Architect</p>
+        <span class="issuer">Amazon Web Services</span>
+      </div>
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/ms-sc-100.svg" alt="Microsoft Certified: Cybersecurity Architect Expert badge" onerror="this.style.display='none'">
+          <span class="code">SC-100</span>
+        </div>
+        <p class="cname">Cybersecurity Architect Expert</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/ms-ms-102.svg" alt="Microsoft 365 Certified: Administrator Expert badge" onerror="this.style.display='none'">
+          <span class="code">MS-102</span>
+        </div>
+        <p class="cname">Microsoft 365 Expert</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/microsoft-certified-associate-badge.svg" alt="Microsoft Certified: Identity and Access Administrator Associate badge" onerror="this.style.display='none'">
+          <span class="code">SC-300</span>
+        </div>
+        <p class="cname">Identity and Access Administrator</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/microsoft-certified-associate-badge.svg" alt="Microsoft Certified: Azure Administrator Associate badge" onerror="this.style.display='none'">
+          <span class="code">AZ-104</span>
+        </div>
+        <p class="cname">Azure Administrator</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/microsoft-certified-associate-badge.svg" alt="Microsoft 365 Certified: Messaging Administrator Associate badge" onerror="this.style.display='none'">
+          <span class="code">MS-203</span>
+        </div>
+        <p class="cname">Messaging Administrator Associate</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+      <div class="cert-card certified">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/microsoft-certified-associate-badge.svg" alt="Microsoft 365 Certified: Teams Administrator Associate badge" onerror="this.style.display='none'">
+          <span class="code">MS-700</span>
+        </div>
+        <p class="cname">Teams Administrator Associate</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CURRENTLY STUDYING — the grid of in-progress certification cards
+     (AZ-305, SAP-C02, etc). Each card is one <div class="cert-card studying">.
+     ================================================================ -->
+<section id="studying">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">In Progress</div>
+      <h2>Currently Studying</h2>
+      <p class="section-sub">Continuing to build depth in solutions architecture, infrastructure-as-code and AI-driven cloud security.</p>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card studying">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/ms-az-305.svg" alt="Microsoft Certified: Azure Solutions Architect Expert badge" onerror="this.style.display='none'">
+          <span class="code">AZ-305</span>
+        </div>
+        <p class="cname">Azure Solutions Architect Expert</p>
+        <span class="issuer">Microsoft</span>
+      </div>
+      <div class="cert-card studying">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/aws-sap-c02.png" alt="AWS Certified Solutions Architect Professional badge" onerror="this.style.display='none'">
+          <span class="code">SAP-C02</span>
+        </div>
+        <p class="cname">AWS Solutions Architect Professional</p>
+        <span class="issuer">Amazon Web Services</span>
+      </div>
+      <div class="cert-card studying">
+        <span class="badge"></span>
+        <div class="cert-head">
+          <img class="badge-img" src="badges/terraform-associate-004.png" alt="HashiCorp Certified: Terraform Associate badge" onerror="this.style.display='none'">
+          <span class="code">004</span>
+        </div>
+        <p class="cname">HashiCorp Terraform Associate</p>
+        <span class="issuer">HashiCorp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER — the "Get in touch" heading, LinkedIn/email links,
+     and the copyright line at the very bottom of the page.
+     ================================================================ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-row">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2 style="font-size: 1.6rem;">Let's talk cloud.</h2>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/shaunmaj" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:shaun.majithia@majisugroup.co.uk">Email</a>
+      </div>
+    </div>
+    <div class="fine">© <span id="year"></span> Shaun Majithia — Head of Cloud · Principal Cloud Engineer · Cloud Architect</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

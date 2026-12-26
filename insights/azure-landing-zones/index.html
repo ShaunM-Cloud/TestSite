@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Azure Landing Zones: Building Secure and Scalable Cloud Foundations — Shaun Majithia</title>
+<meta name="description" content="A practical architecture and engineering guide to secure Azure foundations, subscription governance, identity, networking, automation and operations.">
+<link rel="icon" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ============================================================
+       COLOUR PALETTE — change values here to update colours
+       site-wide. Every element below references one of these
+       variables, so editing a value here updates every use of it.
+       ============================================================ */
+    --bg: #04101F;
+    --surface: #0A192A;
+    --surface-raised: #102238;
+    --line: #1C354B;
+    --line-soft: #102338;
+    --text: #E2E8F0;
+    --text-dim: #A0B3C8;
+    --text-faint: #91A6BC;
+    --accent: #38A9D6;
+    --accent-dim: #0078D4;
+    --studying: #6FA089;
+
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: radial-gradient(ellipse 900px 520px at 50% 0%, rgba(0,120,212,0.096), transparent 75%), var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* faint blueprint grid backdrop */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  a { color: inherit; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index: 10;
+    background: rgba(4,16,31,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
+  .brand{ font-family: var(--mono); font-size: 14px; letter-spacing: 0.06em; color: var(--text); text-decoration:none; }
+  .brand span{ color: var(--accent); }
+  .navlinks{ display:flex; gap: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .navlinks a{ text-decoration:none; color: var(--text-dim); transition: color .2s ease; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color: var(--accent); }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding: 88px 0 40px; }
+  .eyebrow{
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:10px; margin-bottom: 22px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--accent); display:inline-block; }
+
+  h1.name{
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.02; margin: 0 0 18px; letter-spacing: -0.01em;
+  }
+  /* ---------- PROFESSIONAL ROLES ---------- */
+  .professional-roles {
+    margin: 24px 0 20px;
+  }
+  .roles-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .roles-label::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .roles-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .roles-list span { white-space: nowrap; }
+  .roles-list .primary-role { color: var(--accent); }
+  .roles-list span:not(:last-child)::after {
+    content: "·";
+    margin-left: 16px;
+    color: var(--text-faint);
+  }
+  @media (max-width: 600px) {
+    .roles-list { font-size: 13px; gap: 6px 10px; }
+    .roles-list span:not(:last-child)::after { margin-left: 10px; }
+  }
+
+  .tag-row{ display:flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; max-width: 680px; }
+  .tag{
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.02em;
+    color: #B2C3D4; border: 1px solid var(--line);
+    border-radius: 20px; padding: 5.5px 13px;
+    background: var(--surface);
+  }
+
+  .lede{ color: var(--text-dim); font-size: 1rem; max-width: 52ch; margin: 18px 0 0; }
+  .lede + .lede { margin-top: 12px; }
+
+  .hero-grid{ display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items:start; }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- STAT PANEL (right side of hero) ---------- */
+  .stat-panel{
+    display:flex; flex-direction: column; gap: 10px;
+    margin-top: 44px;
+  }
+  .stat-block{
+    padding: 13px 18px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .stat-block:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+  .stat-block b{
+    display:block; font-family: var(--display); font-weight: 700;
+    font-size: 1.5rem; color: var(--accent); line-height: 1.1;
+  }
+  .stat-block span{
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 84px 0; border-top: 1px solid var(--line); }
+  .section-head{ margin-bottom: 44px; }
+  .section-head .eyebrow{ margin-bottom: 14px; }
+  h2{
+    font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin: 0; font-weight: 600; letter-spacing: -0.005em;
+  }
+  .section-sub{ color: var(--text-dim); max-width: 60ch; margin-top: 10px; font-size: 0.98rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
+  @media (max-width: 860px){ .about-grid{ grid-template-columns: 1fr; gap: 36px; } }
+  .about-grid p{ color: var(--text-dim); font-size: 1.02rem; max-width: 56ch; }
+  .about-grid .section-head{ margin-bottom: 14px; }
+  .about-grid .section-head + p{ margin-top: 0; }
+  .about-grid p + p{ margin-top: 16px; }
+
+  .focus-list{ display:flex; flex-direction: column; gap: 0; margin-top: 44px; }
+  .focus-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .focus-item:first-child{ border-top: 1px solid var(--line); }
+  .focus-item .fname{ font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+  .focus-item .fmeta{ font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ---------- CERT GRID ---------- */
+  .cert-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+  .cert-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px 20px;
+    position: relative;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .cert-card:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+
+  .cert-card .code{
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: 0.04em; display:block; margin-bottom: 10px;
+  }
+  .cert-card .cname{ font-family: var(--display); font-weight: 600; font-size: 1.02rem; margin: 0 0 6px; }
+  .cert-card .issuer{ font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Badge image + code sit side by side above the cert name.
+     Point each <img class="badge-img"> at your real PNG badge file
+     (see the /badges/ folder and README for instructions). */
+  .cert-head{ display:flex; align-items:center; gap: 12px; margin-bottom: 12px; }
+  .cert-head .code{ margin-bottom: 0; }
+  .badge-img{
+    flex-shrink: 0; width: 68px; height: 68px;
+    object-fit: contain;
+  }
+
+  .cert-card.certified{ border-left: 2px solid var(--accent); }
+  .badge{
+    position: absolute; top: 20px; right: 18px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .cert-card.studying{ border-left: 2px dashed var(--studying); }
+  .cert-card.studying .code{ color: var(--studying); }
+  .cert-card.studying .badge{ background: transparent; border: 1.5px dashed var(--studying); }
+  .cert-card.studying .badge-img{ opacity: 0.55; filter: grayscale(40%); }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{ border-top: 1px solid var(--line); padding: 64px 0 40px; }
+  .contact-row{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap: wrap; gap: 24px; }
+  .contact-links{ display:flex; gap: 22px; flex-wrap: wrap; }
+  .contact-links a{
+    font-family: var(--mono); font-size: 13px; text-decoration:none;
+    color: var(--text-dim); border-bottom: 1px solid var(--line);
+    padding-bottom: 3px; transition: color .2s ease, border-color .2s ease;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{ color: var(--accent); border-color: var(--accent-dim); }
+  .fine{ font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-top: 40px; letter-spacing: 0.03em; }
+
+  ::selection{ background: var(--accent); color: var(--bg); }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent); outline-offset: 3px;
+  }
+
+  /* ---------- RESPONSIVE LAYOUT ---------- */
+  .hero-grid > *, .about-grid > * { min-width: 0; }
+  .eyebrow::before { flex-shrink: 0; }
+  @media (max-width: 860px) {
+    nav .wrap { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+    .navlinks { width: 100%; flex-wrap: wrap; gap: 8px 20px; }
+    .navlinks a { white-space: nowrap; }
+    .hero-grid { gap: 24px; }
+    .stat-panel, .focus-list { margin-top: 0; }
+    html { scroll-padding-top: 130px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding-left: 22px; padding-right: 22px; }
+    .brand { font-size: 14px; font-weight: 500; }
+    .navlinks { font-size: 11px; letter-spacing: 0.02em; gap: 0; justify-content: space-between; flex-wrap: nowrap; }
+    .navlinks a { color: #B2C3D4; }
+    header.hero { padding: 30px 0 32px; }
+    .hero .eyebrow { font-size: 12px; letter-spacing: 0.10em; margin-bottom: 18px; align-items: flex-start; }
+    .hero .eyebrow::before { margin-top: 0.8em; }
+    .professional-roles {
+      margin: 20px 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+    .roles-list { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 15px; }
+    .roles-list span { white-space: normal; }
+    .roles-list span:not(:last-child)::after { content: none; }
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; }
+    .focus-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cert-grid { grid-template-columns: minmax(0, 1fr); }
+    footer { padding: 40px 0 28px; }
+  }
+  /* Desktop spacing refinement — mobile and tablet unchanged. */
+  @media (max-width: 360px) {
+    .navlinks { font-size: 10px; letter-spacing: 0; }
+  }
+  @media (min-width: 861px) {
+    h1.name { font-size: clamp(2.184rem, 5.46vw, 3.822rem); }
+    header.hero { padding-top: 68px; }
+    section { padding: 64px 0; }
+  }
+
+  body.insights-page { min-height: 100vh; display: flex; flex-direction: column; }
+  .insights-page main { flex: 1; }
+  .insights-page .navlinks a[aria-current="page"] { color: var(--accent); }
+  .insights-page .lede { max-width: 66ch; }
+  .insights-page .back-link { display: inline-block; margin-top: 24px; color: var(--accent); font-family: var(--mono); font-size: 13px; text-decoration: none; }
+  .insights-page .back-link:hover { text-decoration: underline; }
+  .author-block { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 66ch; }
+  .author-block .eyebrow { margin-bottom: 16px; }
+  .author-row { display: flex; align-items: center; gap: 16px; }
+  .author-photo { width:70px; height:70px; flex:0 0 70px; border-radius:50%; object-fit:cover; border:1px solid var(--accent); }
+  .author-name { font-family:var(--display); font-weight:600; font-size:18px; color:var(--text); }
+  .author-roles { color:var(--text-dim); font-size:14px; margin-top:4px; }
+  .article-card { display:block; max-width:760px; border:1px solid var(--line); border-radius:3px; background:var(--surface); text-decoration:none; padding:26px; transition:background .2s,border-color .2s; }
+  .article-card:hover,.article-card:focus-visible { background:var(--surface-raised); border-color:var(--accent); }
+  .article-card h2 { font-size:clamp(1.3rem,2.7vw,1.75rem); line-height:1.3; margin:10px 0; }
+  .article-card p { color:var(--text-dim); margin:0 0 20px; max-width:65ch; }
+  .article-meta { font-family:var(--mono); color:var(--text-faint); font-size:12px; display:flex; flex-wrap:wrap; gap:10px 18px; }
+  .category { color:var(--accent); font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; }
+  .card-bottom { border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .read-link { color:var(--accent); font-family:var(--mono); font-size:13px; }
+  .holding { padding:40px 0 64px; }
+  .article-page .hero { padding-bottom:36px; }
+  .article-page h1.name { font-size:clamp(2rem,4.5vw,3.3rem); line-height:1.13; max-width:900px; }
+  .article-page .hero .back-link { margin:0 0 28px; }
+  .article-page .hero .article-meta { margin-top:20px; }
+  .article-page .hero .lede { max-width:74ch; }
+  .article-layout { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:48px; align-items:start; padding-top:40px; padding-bottom:64px; }
+  .article-copy { min-width:0; color:var(--text-dim); font-size:1.04rem; line-height:1.76; }
+  .article-copy > p:first-child { margin-top:0; }
+  .article-copy p { margin:0 0 18px; }
+  .article-copy h2 { color:var(--text); font-size:clamp(1.3rem,2.7vw,1.75rem); line-height:1.35; margin:42px 0 16px; scroll-margin-top:100px; }
+  .article-copy strong { color:var(--text); font-weight:600; }
+  .article-copy ul { padding-left:22px; margin:0 0 22px; }
+  .article-copy li { margin:0 0 8px; }
+  .article-copy a,.toc a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+  .ref { font-family:var(--mono); font-size:.77em; white-space:nowrap; text-decoration:none; }
+  .toc { position:sticky; top:100px; padding-left:20px; border-left:1px solid var(--line); }
+  .toc ol { margin:12px 0 0; padding-left:18px; font-size:13px; color:var(--text-faint); }
+  .toc li { margin:8px 0; }
+  .toc a { text-decoration:none; color:var(--text-dim); }
+  .toc a:hover { color:var(--accent); }
+  .takeaway { background:var(--surface); border-left:2px solid var(--accent); padding:18px 22px; margin:32px 0; }
+  .takeaway p { margin:6px 0 0; }
+  .references { border-top:1px solid var(--line); margin-top:40px; padding-top:10px; font-size: .93rem; }
+  .references li { margin-bottom:10px; scroll-margin-top:100px; }
+  .diagram { margin:28px 0; background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:18px; line-height:1.4; }
+  .diagram-heading { color:var(--accent); font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:18px; }
+  .node { border:1px solid #34536b; background:#0D2033; border-radius:3px; padding:10px 8px; text-align:center; overflow-wrap:anywhere; min-width:0; }
+  .node strong { font-family:var(--display); display:block; font-size:13px; line-height:1.3; }
+  .node small { display:block; color:var(--text-dim); font-size:11px; line-height:1.4; margin-top:5px; }
+  .node.group,.node.hub { border-color:var(--accent); }
+  .tree-root { max-width:400px; margin:auto; }
+  .connector { height:16px; width:1px; margin:auto; background:#5A91AC; }
+  .tree-branches { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .network-branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .branch { display:flex; flex-direction:column; gap:7px; min-width:0; }
+  .branch .connector { height:9px; margin-top:-7px; margin-bottom:-7px; }
+  .tree-branches,.network-branches { position:relative; padding-top:10px; }
+  .tree-branches:before,.network-branches:before { content:""; position:absolute; top:0; left:12.5%; right:12.5%; border-top:1px solid #5A91AC; }
+  .network-branches:before { left:25%; right:25%; }
+  .branch:before { content:""; position:absolute; width:1px; height:10px; background:#5A91AC; top:0; justify-self:center; align-self:center; }
+  .connection-label { font-family:var(--mono); color:var(--accent); font-size:10px; text-align:center; }
+  .diagram-note { margin-top:16px; padding:10px; border:1px dashed #34536b; color:var(--text-dim); font-size:12px; text-align:center; }
+  .diagram figcaption { margin-top:16px; color:var(--text-faint); font-size:12px; line-height:1.5; }
+  .flow { display:flex; align-items:stretch; gap:5px; }
+  .flow .node { flex:1; }
+  .flow-arrow { align-self:center; color:var(--accent); font-size:15px; }
+  @media(max-width:860px) { .article-layout { grid-template-columns:1fr; gap:24px; padding-top:28px; } .toc { position:static; grid-row:1; padding:15px 18px; border:1px solid var(--line); } .article-copy h2,.references li { scroll-margin-top:140px; } }
+  @media(max-width:600px) {
+    .insights-page .holding { padding:32px 0 48px; }
+    .author-photo { width:60px;height:60px;flex-basis:60px; }
+    .author-row { gap:12px; }
+    .article-card { padding:18px; }
+    .article-page .hero .back-link { margin-bottom:18px; }
+    .article-layout { padding-bottom:40px; }
+    .article-copy { font-size:1rem; }
+    .diagram { padding:12px; }
+    .tree-branches { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-top:0; }
+    .tree-branches:before,.tree-branches .branch:before { display:none; }
+    .tree-branches .branch { border-top:1px solid #34536b; padding-top:9px; }
+    .flow { flex-direction:column; }
+    .flow-arrow { transform:rotate(90deg); }
+  }
+</style>
+<link rel="canonical" href="https://shaunmajithia.cloud/insights/azure-landing-zones/">
+</head>
+<body class="insights-page article-page">
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../../">S<span>M</span> / CLOUD PORTFOLIO</a>
+    <div class="navlinks">
+      <a href="../../#about">Profile</a>
+      <a href="../../#certified">Certifications</a>
+      <a href="../" aria-current="page">Insights</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav><main id="top">
+<header class="hero"><div class="wrap">
+    <a class="back-link" href="../">← All insights</a>
+    <div class="eyebrow">Azure · Cloud Architecture · Platform Engineering</div>
+    <h1 class="name">Enterprise Azure Landing Zones: Building Secure and Scalable Cloud Foundations</h1>
+    <p class="lede">A practical architecture and engineering guide to secure Azure foundations, subscription governance, identity, networking, automation and operations.</p>
+    <div class="article-meta"><span>Shaun Majithia</span><span>5 min read</span></div>
+</div></header>
+<section style="padding:0"><div class="wrap article-layout">
+  <article class="article-copy"><p>Deploying resources in Azure is relatively straightforward. For me, the real challenge is ensuring that, as an organisation grows, those resources are deployed consistently, securely and with the right governance in place.</p>
+<p>An Azure landing zone provides that foundation. Microsoft's Cloud Adoption Framework (CAF) is a useful starting point, but I would adapt the reference architecture to the organisation's requirements rather than implement every component by default. <a class="ref" href="#ref1">[1]</a></p>
+
+<h2 id="foundations">1. Start with the platform and operating model</h2>
+<p>I see the landing zone as two complementary parts:</p>
+<ul><li><strong>Platform landing zone:</strong> shared capabilities such as connectivity, central monitoring, governance and any required identity infrastructure.</li><li><strong>Workload landing zones:</strong> governed environments in which application teams deploy and operate business services, inheriting the relevant platform controls.</li></ul>
+<p>Before building, establish tenant and billing arrangements, data classification, compliance requirements and operational ownership. Microsoft's design areas cover these alongside identity, networking, security, governance, management and automation. A platform needs to be supportable as well as technically sound. <a class="ref" href="#ref2">[2]</a></p>
+
+<h2 id="hierarchy">2. Design the management group hierarchy</h2>
+<p>My preference is to keep the management group hierarchy simple. Azure Policy and Azure role-based access control (RBAC) assignments inherit through the hierarchy. Group subscriptions by common governance requirements, rather than replicating the organisation's structure. Keep broad policy assignments limited to controls that genuinely apply across all child scopes. <a class="ref" href="#ref3">[3]</a></p>
+<figure class="diagram">
+  <div class="diagram-heading">Resource organisation</div>
+  <div class="tree-root node"><strong>Tenant root management group</strong><small>Microsoft Entra tenant scope</small></div>
+  <div class="connector"></div>
+  <div class="tree-root node"><strong>Enterprise management group</strong><small>Shared baseline policies</small></div>
+  <div class="connector"></div>
+  <div class="tree-branches">
+    <div class="branch"><div class="node group"><strong>Platform</strong><small>Management group</small></div><div class="connector"></div><div class="node"><strong>Connectivity MG</strong><small>Connectivity subscription</small></div><div class="node"><strong>Management MG</strong><small>Management subscription</small></div><div class="node"><strong>Identity MG</strong><small>Identity subscription, if required</small></div></div>
+    <div class="branch"><div class="node group"><strong>Landing zones</strong><small>Management group</small></div><div class="connector"></div><div class="node"><strong>Corp MG</strong><small>Internal workload subscriptions</small></div><div class="node"><strong>Online MG</strong><small>Internet-facing workload subscriptions</small></div></div>
+    <div class="branch"><div class="node group"><strong>Sandbox</strong><small>Management group</small></div><div class="connector"></div><div class="node"><strong>Experimentation</strong><small>Sandbox subscriptions</small></div></div>
+    <div class="branch"><div class="node group"><strong>Decommissioned</strong><small>Management group</small></div><div class="connector"></div><div class="node"><strong>Retiring subscriptions</strong><small>Restricted access</small></div></div>
+  </div>
+  <div class="diagram-note">Azure Policy and scoped RBAC inherit down the hierarchy.</div>
+  <figcaption>Figure 1. Illustrative management group and subscription model. MG = management group. Not a tenant-specific design; adapt the hierarchy to the organisation's requirements.</figcaption>
+</figure>
+<p>The example above separates shared services from corporate and online workloads, with separate groups for experimentation and retirement. Avoid assigning unnecessarily broad permissions at management group or tenant root level.</p>
+<p>Subscriptions provide boundaries for costs, quotas and access. Separate production from non-production where risk, ownership or lifecycle warrants it; use resource groups to organise related resources within each subscription.</p>
+
+<h2 id="identity">3. Establish identity before deploying workloads</h2>
+<p>Identity and access management (IAM) would be one of my first priorities. Microsoft Entra ID provides identity, whilst Azure RBAC authorises access to Azure resources. Directory roles and resource roles are distinct. Use group-based access and least privilege. <a class="ref" href="#ref4">[4]</a></p>
+<p>For administrators, use Privileged Identity Management (PIM), where licensed, alongside Conditional Access, strong authentication, access reviews and monitored emergency-access accounts. For automation, favour managed identities and workload identity federation where supported, rather than long-lived credentials.</p>
+<p>Platform teams should manage shared services, security teams should have appropriate oversight, and workload teams should have enough access to operate independently. Neither unrestricted access nor central approval for every routine change is a good operating model. Clear ownership and documented escalation routes are just as important as the technical design.</p>
+
+<h2 id="networking">4. Choose networking to suit the workload</h2>
+<p>Traditional hub-and-spoke allows shared firewall, gateway and DNS services to be centrally managed. Azure Virtual WAN is worth evaluating for more extensive regional transit and hybrid connectivity. I would base the choice on actual networking and support requirements. <a class="ref" href="#ref5">[5]</a></p>
+<figure class="diagram">
+  <div class="diagram-heading">Traditional hub-and-spoke</div>
+  <div class="tree-root node"><strong>On-premises network</strong><small>Optional hybrid connectivity</small></div>
+  <div class="connector"></div>
+  <div class="tree-root node hub"><strong>Connectivity subscription · Hub VNet</strong><small>VPN / ExpressRoute gateway · Azure Firewall · DNS Private Resolver (as required)</small></div>
+  <div class="connector"></div>
+  <div class="network-branches">
+    <div class="branch"><div class="connection-label">VNet peering</div><div class="node group"><strong>Corporate spoke</strong><small>Workload subscription</small></div><div class="node"><strong>Application subnet</strong><small>Network security group</small></div><div class="node"><strong>Private endpoint subnet</strong><small>Private access to PaaS</small></div></div>
+    <div class="branch"><div class="connection-label">VNet peering</div><div class="node group"><strong>Online spoke</strong><small>Separate workload subscription</small></div><div class="node"><strong>Application / ingress tier</strong><small>Workload-specific controls</small></div><div class="node"><strong>Data tier</strong><small>Private access where applicable</small></div></div>
+  </div>
+  <div class="diagram-note">Routing, firewall policy and DNS resolution must be explicitly configured and tested.</div>
+  <figcaption>Figure 2. Conceptual regional connectivity model. Lines represent network relationships, not guaranteed traffic paths. Internet ingress, regional redundancy and individual route tables are omitted.</figcaption>
+</figure>
+<p>Plan IP addressing, DNS, traffic flows and isolation first. VNet peering is non-transitive; spoke-to-spoke communication through a hub requires deliberate routing. User-defined routes, firewall policies and network security groups (NSGs) need to reflect the intended traffic flows.</p>
+<p>Private endpoints do not automatically disable public access. Configure public network access and private DNS appropriately, then test connectivity from the application environment. Design zonal and regional resilience around business recovery requirements.</p>
+
+<h2 id="governance">5. Turn security and governance into guardrails</h2>
+<p>Governance should be built in from the outset. Azure Policy initiatives group related policies into consistent baselines for security, allowed locations, tagging and diagnostics. Policy can audit, deny or, where supported, modify or deploy configurations. <a class="ref" href="#ref6">[6]</a></p>
+<p>I would introduce policies in audit mode where practical, test their impact, then enforce them. Remediation may require a suitably authorised managed identity and remediation tasks. Exemptions should be justified, approved, owned and time-limited.</p>
+<p>Microsoft Defender for Cloud provides security posture insight and workload protection according to the enabled plans. Policy compliance and security recommendations are useful evidence, not proof of regulatory compliance. Threat modelling, vulnerability management, encryption and assurance remain essential.</p>
+
+<h2 id="automation">6. Deploy and evolve the platform as code</h2>
+<p>Infrastructure as Code (IaC) makes platform changes repeatable and reviewable. Microsoft's recommended IaC accelerator uses Azure Verified Modules (AVMs) with Terraform or Bicep. Both are viable options. <a class="ref" href="#ref7">[7]</a></p>
+<p>I favour Terraform for consistency across cloud providers, whilst Bicep is a strong Azure-native option. Terraform remote state requires access controls, encryption and locking. Bicep has no separate Terraform-style state file. Pin module versions and test upgrades.</p>
+<p>Use Git, automated validation, plan or what-if reviews, appropriate approvals and least-privilege deployment identities. Detect drift and reconcile emergency changes with the code. Avoid multiple deployment systems independently managing the same resource configuration. Test changes against a representative non-production environment before applying them to shared platform services.</p>
+
+<h2 id="vending">7. Automate workload onboarding</h2>
+<p>Subscription vending turns an approved workload request into a governed subscription through repeatable automation. Establish billing arrangements and subscription creation permissions before automating the process. <a class="ref" href="#ref8">[8]</a></p>
+<figure class="diagram">
+  <div class="diagram-heading">Subscription vending workflow</div>
+  <div class="flow">
+    <div class="node"><strong>01 · Request</strong><small>Owner, classification, environment, connectivity</small></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>02 · Assess</strong><small>Placement, quota, budget, approvals</small></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>03 · Provision</strong><small>Subscription, hierarchy, policy, RBAC</small></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>04 · Configure</strong><small>Networking, diagnostics, cost alerts</small></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>05 · Handover</strong><small>Validate controls, assign ownership</small></div>
+  </div>
+  <figcaption>Figure 3. An illustrative onboarding sequence. Existing subscriptions may also be onboarded; network provisioning is conditional on workload requirements.</figcaption>
+</figure>
+<p>For example, onboarding a customer-facing application could begin with its owner, required region, data classification and expected cost. Automation establishes management group placement, access, diagnostics, networking where needed and budget alerts, leaving the application team to deploy its service.</p>
+
+<h2 id="operations">8. Design for operations, resilience and cost</h2>
+<p>Deployment is only the beginning. Azure Monitor, Log Analytics and diagnostic settings support operational visibility. Define log collection, retention and access. Microsoft Sentinel can support security monitoring where appropriate, with suitable data connectors, detections and incident-response ownership. <a class="ref" href="#ref9">[9]</a></p>
+<p>Agree service commitments, escalation paths and recovery objectives. Test backup restores against recovery time and recovery point objectives (RTO and RPO). Workload owners remain responsible for application resilience.</p>
+<p>I see FinOps as a shared responsibility. Engineering implements controls, reporting and optimisation; finance and workload owners remain involved in spending decisions. Review usage, sizing and idle resources regularly. Azure Cost Management budget alerts are notifications, not spending caps. <a class="ref" href="#ref10">[10]</a></p>
+
+<h2 id="conclusion">9. Deliver in stages and improve continuously</h2>
+<p>Start with the essential foundations, then pilot a representative workload. Use the findings to refine the platform before scaling onboarding, rather than trying to build every capability on day one.</p>
+<p>Ultimately, I see a landing zone as an evolving platform, not a one-off project. Measure its success through onboarding times, compliance, operational reliability and feedback from the teams using it.</p>
+<aside class="takeaway"><strong>Key takeaway</strong><p>Identity, security and governance should form the foundation, with automation enabling teams to build and operate consistently within it.</p></aside>
+<div class="references"><h2 id="references">References</h2><ol><li id="ref1"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/">What is an Azure landing zone?</a> — Microsoft Learn</li><li id="ref2"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-areas">Azure landing zone design areas and conceptual architecture</a> — Microsoft Learn</li><li id="ref3"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups">Management groups</a> — Microsoft Learn</li><li id="ref4"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-landing-zones">Landing zone identity and access management</a> — Microsoft Learn</li><li id="ref5"><a href="https://learn.microsoft.com/en-us/azure/networking/design-guide/hub-spoke">Hub-and-spoke network topology</a> — Microsoft Learn</li><li id="ref6"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/governance">Azure governance design area</a> — Microsoft Learn</li><li id="ref7"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/infrastructure-as-code">Platform landing zone implementation options</a> — Microsoft Learn</li><li id="ref8"><a href="https://learn.microsoft.com/en-us/azure/architecture/landing-zones/subscription-vending">Subscription vending implementation guidance</a> — Microsoft Learn</li><li id="ref9"><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-monitor">Azure platform monitoring</a> — Microsoft Learn</li><li id="ref10"><a href="https://learn.microsoft.com/en-gb/azure/cost-management-billing/costs/overview-cost-management">Overview of Cost Management</a> — Microsoft Learn</li></ol></div><div class="author-block">
+        <div class="eyebrow">About the author</div>
+        <div class="author-row">
+          <img class="author-photo" src="../../shaun-majithia-hq.webp" alt="Shaun Majithia" width="70" height="70">
+          <div><div class="author-name">Shaun Majithia</div>
+            <div class="author-roles">Head of Cloud · Principal Cloud Engineer · Cloud Architect</div></div>
+        </div>
+      </div><a class="back-link" href="../">← All insights</a></article>
+  <aside class="toc"><div class="category">In this article</div><ol><li><a href="#foundations">Start with the platform and operating model</a></li><li><a href="#hierarchy">Design the management group hierarchy</a></li><li><a href="#identity">Establish identity before deploying workloads</a></li><li><a href="#networking">Choose networking to suit the workload</a></li><li><a href="#governance">Turn security and governance into guardrails</a></li><li><a href="#automation">Deploy and evolve the platform as code</a></li><li><a href="#vending">Automate workload onboarding</a></li><li><a href="#operations">Design for operations, resilience and cost</a></li><li><a href="#conclusion">Deliver in stages and improve continuously</a></li><li><a href="#references">References</a></li></ol></aside>
+</div></section></main><footer id="contact">
+  <div class="wrap">
+    <div class="contact-row">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2 style="font-size: 1.6rem;">Let's talk cloud.</h2>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/shaunmaj" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:shaun.majithia@majisugroup.co.uk">Email</a>
+      </div>
+    </div>
+    <div class="fine">© <span id="year"></span> Shaun Majithia — Head of Cloud · Principal Cloud Engineer · Cloud Architect</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
